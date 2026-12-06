@@ -4,4 +4,8 @@ function findBySchoolId(schoolId) {
   return User.findOne({ where: { school_id: schoolId } });
 }
 
-module.exports = { findBySchoolId };
+function findByEmailWithPassword(email) {
+  return User.scope('withPassword').findOne({ where: { email } });
+}
+
+module.exports = { findBySchoolId, findByEmailWithPassword };

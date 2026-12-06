@@ -13,5 +13,6 @@ Thumbs.db
 *.log
 
 coverage/
-uploads/*/*
+uploads/**
+!uploads/*/
 !uploads/*/.gitkeep
