@@ -46,6 +46,9 @@ npm run dev
 | DB_NAME | your_game_slug | Database name: your game slug, with underscores |
 | DB_USER | postgres | Database user |
 | DB_PASSWORD | (your own) | Database password. Never commit this. |
+| JWT_SECRET | (random secret) | Secret used to sign access tokens. Keep it private. |
+| JWT_EXPIRES_IN | 1h | Access-token lifetime |
+| CORS_ORIGINS | http://localhost:5173 | Comma-separated browser origins allowed by the API |
 | HUB_API_KEY | dev-hub-key | Key the Library Game Hub sends to read results. The library gives the real one at deployment. |
 
 ## Endpoints (Hub Contract v1.2)
@@ -57,6 +60,25 @@ Base URL: `http://localhost:3001/api/v1`
 | GET | /health | Is the API up and can it reach the database? | 200 (503 when the database is down) |
 | GET | /game-info | Slug, name, group, developer, description, player limits, version | 200 |
 | GET | /results | Finished games, every player, and the top 3. Needs the `X-Hub-Key` header. Optional `?since=` | 200 (401 without the key) |
+| POST | /auth/register | Create a player account; passwords are stored as bcrypt hashes | 201 |
+| POST | /auth/login | Exchange a school ID and password for a bearer token | 200 |
+| GET | /auth/me | Return the authenticated account; requires a bearer token | 200 |
+| GET | /users | List accounts; administrator bearer token required | 200 |
+| PATCH | /users/:id/role | Change an account role; administrator bearer token required | 200 |
+
+### Local demo accounts
+
+The database seeders create these local demo accounts. They all use the password
+`Aklat-Demo-2026`; do not use these credentials in a deployed environment.
+
+| Role | School ID |
+|---|---|
+| Administrator | `2098-0002` |
+| Host | `2098-0001` |
+| Player | `2098-2001` through `2098-2005` |
+
+Newly registered accounts are always players. Send the JWT returned by login as
+`Authorization: Bearer <token>` when calling authenticated endpoints.
 
 ## What "completed" means in my game
 

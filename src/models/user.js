@@ -9,9 +9,9 @@ module.exports = (sequelize, DataTypes) =>
       full_name: { type: DataTypes.STRING(100), allowNull: false },
       username: { type: DataTypes.STRING(40), allowNull: false, unique: 'uq_user_username' },
       email: { type: DataTypes.STRING(100), allowNull: false, unique: 'uq_user_email' },
-      password_hash: { type: DataTypes.STRING(60), allowNull: false },
+      password_hash: { type: DataTypes.STRING(60), allowNull: true },
       role: { type: DataTypes.STRING(10), allowNull: false },
-      created_at: { type: DataTypes.DATE, allowNull: false },
+      created_at: { type: DataTypes.DATE, allowNull: false, defaultValue: DataTypes.NOW },
     },
     {
       tableName: 'users',

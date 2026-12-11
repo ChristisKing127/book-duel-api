@@ -4,10 +4,12 @@
 const { unauthorized, forbidden } = require('../errors/app-error');
 
 function requireUser(...roles) {
+  const allowedRoles = roles.map((role) => role.toUpperCase());
+
   return function guard(req, res, next) {
     if (!req.user) throw unauthorized();
-    if (roles.length > 0 && !roles.includes(req.user.role)) {
-      throw forbidden(`Only these roles may do this: ${roles.join(', ')}.`);
+    if (allowedRoles.length > 0 && !allowedRoles.includes(String(req.user.role).toUpperCase())) {
+      throw forbidden(`Only these roles may do this: ${allowedRoles.join(', ')}.`);
     }
     next();
   };
