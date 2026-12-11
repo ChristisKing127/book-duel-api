@@ -1,0 +1,78 @@
+{
+  "info": {
+    "_postman_id": "4b5c4740-11c2-42d7-a968-12d740db3b5c",
+    "name": "Book Duel API - Week 12 Accounts",
+    "description": "Registration, login, bearer authentication, and administrator account management. Run against a freshly migrated and seeded database.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3001" },
+    { "key": "playerToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "hostToken", "value": "" },
+    { "key": "adminId", "value": "" },
+    { "key": "targetId", "value": "" }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const name = pm.info.requestName;",
+          "const match = name.match(/\\[(\\d{3})\\]$/);",
+          "pm.test(name + ' returns the expected status', function () { pm.response.to.have.status(Number(match[1])); });",
+          "if (name === 'Register while asking for ADMIN [201]') { pm.test('Registration ignores the requested role', function () { pm.expect(pm.response.json().user.role).to.eql('PLAYER'); }); }",
+          "if (name === 'Login registered player [200]') { pm.collectionVariables.set('playerToken', pm.response.json().token); pm.test('Login returns a bearer token', function () { pm.expect(pm.response.json().token).to.be.a('string'); }); }",
+          "if (name === 'Login seeded administrator [200]') { pm.collectionVariables.set('adminToken', pm.response.json().token); pm.test('Admin login returns a bearer token', function () { pm.expect(pm.response.json().token).to.be.a('string'); }); }",
+          "if (name === 'Login seeded host [200]') { pm.collectionVariables.set('hostToken', pm.response.json().token); }",
+          "if (name === 'List accounts as administrator [200]') {",
+          "  const users = pm.response.json().users;",
+          "  const admin = users.find(function (user) { return user.school_id === '2098-0002'; });",
+          "  const target = users.find(function (user) { return user.school_id === '2100-0001'; });",
+          "  pm.collectionVariables.set('adminId', admin.user_id);",
+          "  pm.collectionVariables.set('targetId', target.user_id);",
+          "  pm.test('Admin and registered player are listed safely', function () { pm.expect(admin.role).to.eql('ADMIN'); pm.expect(target.role).to.eql('PLAYER'); pm.expect(JSON.stringify(users)).not.to.match(/password_hash|password/); });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    { "name": "Health check [200]", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/health" } },
+    { "name": "Game information [200]", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/game-info" } },
+    { "name": "Me without credentials [401]", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/auth/me" } },
+    { "name": "Reject legacy demo header [401]", "request": { "method": "GET", "header": [{ "key": "X-Demo-User", "value": "2098-0001" }], "url": "{{baseUrl}}/api/v1/auth/me" } },
+    { "name": "Reject invalid bearer token [401]", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer not.a.valid-token" }], "url": "{{baseUrl}}/api/v1/auth/me" } },
+    { "name": "Register first player [201]", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"school_id\":\"2100-0001\",\"full_name\":\"Collection Player\",\"email\":\"student.one@bookduel.test\",\"password\":\"Player-Pass-2026\"}" }, "url": "{{baseUrl}}/api/v1/auth/register" } },
+    { "name": "Reject duplicate school ID [409]", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"school_id\":\"2100-0001\",\"full_name\":\"Duplicate Player\",\"email\":\"duplicate@bookduel.test\",\"password\":\"Player-Pass-2026\"}" }, "url": "{{baseUrl}}/api/v1/auth/register" } },
+    { "name": "Reject weak password [400]", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"school_id\":\"2100-0003\",\"full_name\":\"Weak Password\",\"email\":\"weak@bookduel.test\",\"password\":\"abc\"}" }, "url": "{{baseUrl}}/api/v1/auth/register" } },
+    { "name": "Reject malformed school ID [400]", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"school_id\":\"not-an-id\",\"full_name\":\"Bad ID\",\"email\":\"badid@bookduel.test\",\"password\":\"Player-Pass-2026\"}" }, "url": "{{baseUrl}}/api/v1/auth/register" } },
+    { "name": "Reject missing full name [400]", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"school_id\":\"2100-0004\",\"email\":\"missingname@bookduel.test\",\"password\":\"Player-Pass-2026\"}" }, "url": "{{baseUrl}}/api/v1/auth/register" } },
+    { "name": "Reject invalid email [400]", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"school_id\":\"2100-0005\",\"full_name\":\"Bad Email\",\"email\":\"not-an-email\",\"password\":\"Player-Pass-2026\"}" }, "url": "{{baseUrl}}/api/v1/auth/register" } },
+    { "name": "Register while asking for ADMIN [201]", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"school_id\":\"2100-0002\",\"full_name\":\"Role Request\",\"email\":\"role.request@bookduel.test\",\"password\":\"Player-Pass-2026\",\"role\":\"ADMIN\"}" }, "url": "{{baseUrl}}/api/v1/auth/register" } },
+    { "name": "Login registered player [200]", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"school_id\":\"2100-0001\",\"password\":\"Player-Pass-2026\"}" }, "url": "{{baseUrl}}/api/v1/auth/login" } },
+    { "name": "Reject wrong password [401]", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"school_id\":\"2100-0001\",\"password\":\"Wrong-Pass-2026\"}" }, "url": "{{baseUrl}}/api/v1/auth/login" } },
+    { "name": "Reject unknown school ID [401]", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"school_id\":\"2199-9999\",\"password\":\"Wrong-Pass-2026\"}" }, "url": "{{baseUrl}}/api/v1/auth/login" } },
+    { "name": "Get current player [200]", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{playerToken}}" }], "url": "{{baseUrl}}/api/v1/auth/me" } },
+    { "name": "Reject malformed auth scheme [401]", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Basic abc123" }], "url": "{{baseUrl}}/api/v1/auth/me" } },
+    { "name": "Login seeded administrator [200]", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"school_id\":\"2098-0002\",\"password\":\"Aklat-Demo-2026\"}" }, "url": "{{baseUrl}}/api/v1/auth/login" } },
+    { "name": "List accounts as administrator [200]", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }], "url": "{{baseUrl}}/api/v1/users" } },
+    { "name": "Reject account list without token [401]", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/users" } },
+    { "name": "Reject account list for player [403]", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{playerToken}}" }], "url": "{{baseUrl}}/api/v1/users" } },
+    { "name": "Reject invalid account ID [400]", "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"role\":\"HOST\"}" }, "url": "{{baseUrl}}/api/v1/users/not-an-id/role" } },
+    { "name": "Reject unsupported role [400]", "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"role\":\"SUPERUSER\"}" }, "url": "{{baseUrl}}/api/v1/users/{{targetId}}/role" } },
+    { "name": "Promote player to host [200]", "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"role\":\"HOST\"}" }, "url": "{{baseUrl}}/api/v1/users/{{targetId}}/role" } },
+    { "name": "Restore player role [200]", "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"role\":\"PLAYER\"}" }, "url": "{{baseUrl}}/api/v1/users/{{targetId}}/role" } },
+    { "name": "Prevent administrator changing own role [409]", "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"role\":\"PLAYER\"}" }, "url": "{{baseUrl}}/api/v1/users/{{adminId}}/role" } },
+    { "name": "Reject missing account [404]", "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"role\":\"PLAYER\"}" }, "url": "{{baseUrl}}/api/v1/users/99999999/role" } },
+    { "name": "Reject role change by player [403]", "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{playerToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"role\":\"HOST\"}" }, "url": "{{baseUrl}}/api/v1/users/{{targetId}}/role" } },
+    { "name": "Login seeded host [200]", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"school_id\":\"2098-0001\",\"password\":\"Aklat-Demo-2026\"}" }, "url": "{{baseUrl}}/api/v1/auth/login" } },
+    { "name": "Get current host [200]", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{hostToken}}" }], "url": "{{baseUrl}}/api/v1/auth/me" } },
+    { "name": "Reject duplicate email [409]", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"school_id\":\"2100-0006\",\"full_name\":\"Duplicate Email\",\"email\":\"student.one@bookduel.test\",\"password\":\"Player-Pass-2026\"}" }, "url": "{{baseUrl}}/api/v1/auth/register" } },
+    { "name": "Reject password without number [400]", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"school_id\":\"2100-0007\",\"full_name\":\"No Number\",\"email\":\"nonumber@bookduel.test\",\"password\":\"OnlyLetters\"}" }, "url": "{{baseUrl}}/api/v1/auth/register" } },
+    { "name": "Reject changed token [401]", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{playerToken}}changed" }], "url": "{{baseUrl}}/api/v1/auth/me" } },
+    { "name": "Reject login without password [400]", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"school_id\":\"2100-0001\"}" }, "url": "{{baseUrl}}/api/v1/auth/login" } },
+    { "name": "Reject role update without role [400]", "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/v1/users/{{targetId}}/role" } }
+  ]
+}
