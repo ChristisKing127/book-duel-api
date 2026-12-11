@@ -1,0 +1,1612 @@
+{
+  "info": {
+    "_postman_id": "00000000-0000-0000-0000-000000000013",
+    "name": "Book Duel Week 13",
+    "schema": "https://schema.postman.com/collection/v2.1.0/"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3099/api/v1"
+    },
+    {
+      "key": "hubKey",
+      "value": "dev-hub-key"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "REGISTER host",
+          "request": {
+            "method": "post",
+            "header": [],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"school_id\":\"2099-4001\",\"full_name\":\"Host One\",\"email\":\"host.one@test.test\",\"password\":\"Host-Pass-2026\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"No password returned\", function () {\n      const json = pm.response.json();\n      pm.expect(json.user.password).to.be.undefined;\n      pm.expect(json.user.password_hash).to.be.undefined;\n      pm.expect(json.user.role).to.equal('PLAYER');\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "LOGIN host",
+          "request": {
+            "method": "post",
+            "header": [],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"school_id\":\"2099-4001\",\"password\":\"Host-Pass-2026\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Token returned\", function () {\n      const json = pm.response.json();\n      pm.expect(json.token).to.be.a('string');\n      pm.environment.set(\"hostToken\", json.token);\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REGISTER player",
+          "request": {
+            "method": "post",
+            "header": [],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"school_id\":\"2099-4002\",\"full_name\":\"Player One\",\"email\":\"player.one@test.test\",\"password\":\"Player-Pass-2026\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "LOGIN player",
+          "request": {
+            "method": "post",
+            "header": [],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"school_id\":\"2099-4002\",\"password\":\"Player-Pass-2026\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Player token returned\", function () {\n      const json = pm.response.json();\n      pm.expect(json.token).to.be.a('string');\n      pm.environment.set(\"playerToken\", json.token);\n    });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Question Bank",
+      "item": [
+        {
+          "name": "LIST question sets",
+          "request": {
+            "method": "get",
+            "header": [],
+            "url": "{{baseUrl}}/question-sets"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Data is a list\", function () {\n      const json = pm.response.json();\n      pm.expect(json.data).to.be.an('array');\n      pm.expect(json.meta).to.be.an('object');\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CREATE question set",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/question-sets",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Duel Set\",\"subject\":\"English\",\"grade_level\":\"10\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Set id saved\", function () {\n      const json = pm.response.json();\n      pm.environment.set(\"setId\", String(json.question_set.question_set_id));\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET question set",
+          "request": {
+            "method": "get",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/question-sets/{{setId}}"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Set title matches\", function () {\n      pm.expect(pm.response.json().question_set.title).to.equal('Duel Set');\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CREATE question 1",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/question-sets/{{setId}}/questions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\":\"What is 2+2?\",\"type\":\"multiple_choice\",\"time_limit_sec\":20,\"position\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"q1 id saved\", function () {\n      pm.environment.set(\"q1Id\", String(pm.response.json().question.question_id));\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CREATE question 2",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/question-sets/{{setId}}/questions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\":\"Capital of France?\",\"type\":\"multiple_choice\",\"time_limit_sec\":20,\"position\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"q2 id saved\", function () {\n      pm.environment.set(\"q2Id\", String(pm.response.json().question.question_id));\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CREATE choices q1",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/choices/{{q1Id}}/choices",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"choices\":[{\"text\":\"3\",\"position\":0,\"is_correct\":false},{\"text\":\"4\",\"position\":1,\"is_correct\":true},{\"text\":\"5\",\"position\":2,\"is_correct\":false}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"One correct choice\", function () {\n      const json = pm.response.json();\n      pm.expect(json.choices.filter(c => c.is_correct).length).to.equal(1);\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CREATE choices q2",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/choices/{{q2Id}}/choices",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"choices\":[{\"text\":\"London\",\"position\":0,\"is_correct\":false},{\"text\":\"Paris\",\"position\":1,\"is_correct\":true},{\"text\":\"Berlin\",\"position\":2,\"is_correct\":false}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "UPDATE question set",
+          "request": {
+            "method": "patch",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/question-sets/{{setId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Duel Set Updated\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "LIST sets paginated",
+          "request": {
+            "method": "get",
+            "header": [],
+            "url": "{{baseUrl}}/question-sets?page=1&limit=5&sort=title&order=asc"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Pagination meta present\", function () {\n      const json = pm.response.json();\n      pm.expect(Number(json.meta.page)).to.equal(1);\n      pm.expect(json.meta.pages).to.be.above(0);\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CREATE temp question",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/question-sets/{{setId}}/questions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\":\"Temp question?\",\"type\":\"multiple_choice\",\"time_limit_sec\":20,\"position\":3}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"tempQ id saved\", function () {\n      pm.environment.set(\"tempQId\", String(pm.response.json().question.question_id));\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE temp question",
+          "request": {
+            "method": "delete",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/questions/{{tempQId}}"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 204\", function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE temp set",
+          "request": {
+            "method": "delete",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/question-sets/{{setId}}"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 204\", function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CREATE gameplay set",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/question-sets",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Gameplay Set\",\"subject\":\"English\",\"grade_level\":\"10\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"gameplay setId saved\", function () {\n      pm.environment.set(\"setId\", String(pm.response.json().question_set.question_set_id));\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CREATE gameplay q1",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/question-sets/{{setId}}/questions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\":\"Gameplay Q1?\",\"type\":\"multiple_choice\",\"time_limit_sec\":20,\"position\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"gameplay q1 id saved\", function () {\n      pm.environment.set(\"q1Id\", String(pm.response.json().question.question_id));\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CREATE gameplay q2",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/question-sets/{{setId}}/questions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\":\"Gameplay Q2?\",\"type\":\"multiple_choice\",\"time_limit_sec\":20,\"position\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"gameplay q2 id saved\", function () {\n      pm.environment.set(\"q2Id\", String(pm.response.json().question.question_id));\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CREATE gameplay choices q1",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/choices/{{q1Id}}/choices",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"choices\":[{\"text\":\"A\",\"position\":0,\"is_correct\":false},{\"text\":\"B\",\"position\":1,\"is_correct\":true},{\"text\":\"C\",\"position\":2,\"is_correct\":false}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CREATE gameplay choices q2",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/choices/{{q2Id}}/choices",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"choices\":[{\"text\":\"X\",\"position\":0,\"is_correct\":true},{\"text\":\"Y\",\"position\":1,\"is_correct\":false},{\"text\":\"Z\",\"position\":2,\"is_correct\":false}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gameplay",
+      "item": [
+        {
+          "name": "CREATE session",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/sessions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_set_id\":\"{{setId}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"session and join code saved\", function () {\n      const json = pm.response.json();\n      pm.environment.set(\"sessionId\", String(json.session.session_id));\n      pm.environment.set(\"joinCode\", String(json.session.join_code));\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PLAYER join by code",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/sessions/join",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"join_code\":\"{{joinCode}}\",\"nickname\":\"Mika\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"player joined\", function () {\n      pm.environment.set(\"playerId\", String(pm.response.json().player.session_player_id));\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REJOIN same player (no second seat)",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/sessions/join",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"join_code\":\"{{joinCode}}\",\"nickname\":\"Mika\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "START session",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/sessions/{{sessionId}}/start"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET current round 1",
+          "request": {
+            "method": "get",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/sessions/{{sessionId}}/rounds/current"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"round 1 with choices\", function () {\n      const json = pm.response.json();\n      const choices = json.round.question && json.round.question.choices;\n      pm.expect(choices).to.be.an('array');\n      const correct = choices.find(c => c.is_correct);\n      pm.environment.set(\"roundId\", String(json.round.round_id));\n      pm.environment.set(\"correctChoiceId\", correct ? String(correct.choice_id) : \"\");\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ANSWER q1",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/sessions/{{sessionId}}/rounds/{{roundId}}/answers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"choice_id\":\"{{correctChoiceId}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answer q1 correct\", function () {\n      pm.expect(pm.response.json().answer.is_correct).to.equal(true);\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "NEXT round",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/sessions/{{sessionId}}/next-round"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET current round 2",
+          "request": {
+            "method": "get",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/sessions/{{sessionId}}/rounds/current"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"round 2 saved\", function () {\n      const json = pm.response.json();\n      const choices = json.round.question && json.round.question.choices;\n      const correct = choices.find(c => c.is_correct);\n      pm.environment.set(\"roundId\", String(json.round.round_id));\n      pm.environment.set(\"correctChoiceId\", correct ? String(correct.choice_id) : \"\");\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ANSWER q2",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/sessions/{{sessionId}}/rounds/{{roundId}}/answers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"choice_id\":\"{{correctChoiceId}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answer q2 correct\", function () {\n      pm.expect(pm.response.json().answer.is_correct).to.equal(true);\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "NEXT round none left",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/sessions/{{sessionId}}/next-round"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"no more rounds\", function () {\n      pm.expect(pm.response.json().round).to.be.null;\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "END session",
+          "request": {
+            "method": "patch",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/sessions/{{sessionId}}/end"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"session ended\", function () {\n      pm.expect(pm.response.json().session.status).to.equal('ended');\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET results completed game",
+          "request": {
+            "method": "get",
+            "header": [
+              {
+                "key": "X-Hub-Key",
+                "value": "{{hubKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/results"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"a player completed\", function () {\n      const json = pm.response.json();\n      let found = false;\n      for (const game of json.results) {\n        for (const p of game.players || []) { if (p.completed === true) found = true; }\n      }\n      pm.expect(found).to.equal(true);\n    });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Negative",
+      "item": [
+        {
+          "name": "REGISTER weak password",
+          "request": {
+            "method": "post",
+            "header": [],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"school_id\":\"2099-4003\",\"full_name\":\"Weak\",\"email\":\"weak@test.test\",\"password\":\"abc\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REGISTER taken school id",
+          "request": {
+            "method": "post",
+            "header": [],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"school_id\":\"2099-4001\",\"full_name\":\"Dup\",\"email\":\"dup@test.test\",\"password\":\"Pass-2026\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 409\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "LOGIN wrong password",
+          "request": {
+            "method": "post",
+            "header": [],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"school_id\":\"2099-4001\",\"password\":\"Wrong-Pass-2026\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "LOGIN unknown school",
+          "request": {
+            "method": "post",
+            "header": [],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"school_id\":\"2099-9999\",\"password\":\"Pass-2026\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /auth/me no token",
+          "request": {
+            "method": "get",
+            "header": [],
+            "url": "{{baseUrl}}/auth/me"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /auth/me invalid token",
+          "request": {
+            "method": "get",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer bad-token",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/me"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET missing session",
+          "request": {
+            "method": "get",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/sessions/999999999"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "JOIN bad join code",
+          "request": {
+            "method": "post",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/sessions/join",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"join_code\":\"111111\",\"nickname\":\"Nope\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET results bad since",
+          "request": {
+            "method": "get",
+            "header": [
+              {
+                "key": "X-Hub-Key",
+                "value": "{{hubKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/results?since=not-a-date"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hub",
+      "item": [
+        {
+          "name": "GET /health",
+          "request": {
+            "method": "get",
+            "header": [],
+            "url": "{{baseUrl}}/health"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"database up\", function () {\n      pm.expect(pm.response.json().database).to.equal('up');\n    });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /game-info",
+          "request": {
+            "method": "get",
+            "header": [],
+            "url": "{{baseUrl}}/game-info"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /results with hub key",
+          "request": {
+            "method": "get",
+            "header": [
+              {
+                "key": "X-Hub-Key",
+                "value": "{{hubKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/results"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /auth/me host",
+          "request": {
+            "method": "get",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/me"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
