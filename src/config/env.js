@@ -11,6 +11,8 @@ if (missing.length > 0) {
   );
 }
 
+const dbName = process.env.NODE_ENV === 'test' ? `${process.env.DB_NAME}_test` : process.env.DB_NAME;
+
 module.exports = {
   nodeEnv: process.env.NODE_ENV || 'development',
   port: Number(process.env.PORT) || 3001,
@@ -22,10 +24,11 @@ module.exports = {
   bcryptRounds: 10,
   jwtSecret: process.env.JWT_SECRET,
   hubApiKey: process.env.HUB_API_KEY,
+  databaseUrl: process.env.DATABASE_URL,
   db: {
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT),
-    name: process.env.DB_NAME,
+    name: dbName,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
   },
