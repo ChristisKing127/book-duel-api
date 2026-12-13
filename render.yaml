@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: book-duel-api
+    env: node
+    buildCommand: npm ci
+    startCommand: npm run start:render
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DATABASE_URL
+        fromDatabase:
+          name: book-duel-db
+          property: connectionString
+      - key: HUB_API_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://your-frontend.onrender.com
+      - key: ADMIN_SCHOOL_ID
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        generateValue: true
+databases:
+  - name: book-duel-db
+    plan: free
+    databaseName: book_duel_db
+    user: book_duel_user

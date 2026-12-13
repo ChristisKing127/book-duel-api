@@ -1,0 +1,80 @@
+<svg width="900" height="700" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="700" fill="white"/>
+  <text x="450" y="30" font-size="18" text-anchor="middle" font-family="Arial">Book Duel — Class Diagram</text>
+  <!-- User -->
+  <rect x="50" y="100" width="150" height="120" fill="none" stroke="black" stroke-width="2"/>
+  <text x="125" y="120" font-size="14" text-anchor="middle" font-family="Arial" font-weight="bold">User</text>
+  <line x1="50" y1="140" x2="200" y2="140" stroke="black" stroke-width="1"/>
+  <text x="60" y="160" font-size="12" font-family="Arial">+ user_id: int</text>
+  <text x="60" y="178" font-size="12" font-family="Arial">+ school_id: string</text>
+  <text x="60" y="196" font-size="12" font-family="Arial">+ role: string</text>
+  <line x1="50" y1="210" x2="200" y2="210" stroke="black" stroke-width="1"/>
+  <text x="60" y="228" font-size="12" font-family="Arial">+ findForLogin()</text>
+  <text x="60" y="246" font-size="12" font-family="Arial">+ create()</text>
+  <!-- QuestionSet -->
+  <rect x="270" y="100" width="160" height="120" fill="none" stroke="black" stroke-width="2"/>
+  <text x="350" y="120" font-size="14" text-anchor="middle" font-family="Arial" font-weight="bold">QuestionSet</text>
+  <line x1="270" y1="140" x2="430" y2="140" stroke="black" stroke-width="1"/>
+  <text x="280" y="160" font-size="12" font-family="Arial">+ question_set_id</text>
+  <text x="280" y="178" font-size="12" font-family="Arial">+ title</text>
+  <text x="280" y="196" font-size="12" font-family="Arial">+ host_id</text>
+  <line x1="270" y1="210" x2="430" y2="210" stroke="black" stroke-width="1"/>
+  <text x="280" y="228" font-size="12" font-family="Arial">+ create()</text>
+  <!-- Question -->
+  <rect x="500" y="100" width="130" height="120" fill="none" stroke="black" stroke-width="2"/>
+  <text x="565" y="120" font-size="14" text-anchor="middle" font-family="Arial" font-weight="bold">Question</text>
+  <line x1="500" y1="140" x2="630" y2="140" stroke="black" stroke-width="1"/>
+  <text x="510" y="160" font-size="12" font-family="Arial">+ question_id</text>
+  <text x="510" y="178" font-size="12" font-family="Arial">+ text</text>
+  <text x="510" y="196" font-size="12" font-family="Arial">+ type</text>
+  <!-- Choice -->
+  <rect x="700" y="100" width="150" height="120" fill="none" stroke="black" stroke-width="2"/>
+  <text x="775" y="120" font-size="14" text-anchor="middle" font-family="Arial" font-weight="bold">Choice</text>
+  <line x1="700" y1="140" x2="850" y2="140" stroke="black" stroke-width="1"/>
+  <text x="710" y="160" font-size="12" font-family="Arial">+ choice_id</text>
+  <text x="710" y="178" font-size="12" font-family="Arial">+ text</text>
+  <text x="710" y="196" font-size="12" font-family="Arial">+ is_correct</text>
+  <!-- Session -->
+  <rect x="50" y="300" width="150" height="120" fill="none" stroke="black" stroke-width="2"/>
+  <text x="125" y="320" font-size="14" text-anchor="middle" font-family="Arial" font-weight="bold">Session</text>
+  <line x1="50" y1="340" x2="200" y2="340" stroke="black" stroke-width="1"/>
+  <text x="60" y="360" font-size="12" font-family="Arial">+ session_id</text>
+  <text x="60" y="358" font-size="12" font-family="Arial">+ join_code</text>
+  <text x="60" y="376" font-size="12" font-family="Arial">+ status</text>
+  <!-- SessionPlayer -->
+  <rect x="270" y="300" width="170" height="120" fill="none" stroke="black" stroke-width="2"/>
+  <text x="355" y="320" font-size="14" text-anchor="middle" font-family="Arial" font-weight="bold">SessionPlayer</text>
+  <line x1="270" y1="340" x2="440" y2="340" stroke="black" stroke-width="1"/>
+  <text x="280" y="360" font-size="12" font-family="Arial">+ session_player_id</text>
+  <text x="280" y="378" font-size="12" font-family="Arial">+ nickname</text>
+  <text x="280" y="396" font-size="12" font-family="Arial">+ score</text>
+  <!-- Round -->
+  <rect x="500" y="300" width="130" height="120" fill="none" stroke="black" stroke-width="2"/>
+  <text x="565" y="320" font-size="14" text-anchor="middle" font-family="Arial" font-weight="bold">Round</text>
+  <line x1="500" y1="340" x2="630" y2="340" stroke="black" stroke-width="1"/>
+  <text x="510" y="360" font-size="12" font-family="Arial">+ round_id</text>
+  <text x="510" y="378" font-size="12" font-family="Arial">+ round_no</text>
+  <text x="510" y="396" font-size="12" font-family="Arial">+ status</text>
+  <!-- Answer -->
+  <rect x="700" y="300" width="150" height="120" fill="none" stroke="black" stroke-width="2"/>
+  <text x="775" y="320" font-size="14" text-anchor="middle" font-family="Arial" font-weight="bold">Answer</text>
+  <line x1="700" y1="340" x2="850" y2="340" stroke="black" stroke-width="1"/>
+  <text x="710" y="360" font-size="12" font-family="Arial">+ answer_id</text>
+  <text x="710" y="378" font-size="12" font-family="Arial">+ is_correct</text>
+  <text x="710" y="396" font-size="12" font-family="Arial">+ score_earned</text>
+  <!-- Relationships -->
+  <line x1="200" y1="160" x2="270" y2="160" stroke="black" stroke-width="1"/>
+  <text x="230" y="150" font-size="10" font-family="Arial">1 hosts many</text>
+  <line x1="430" y1="160" x2="500" y2="160" stroke="black" stroke-width="1"/>
+  <text x="460" y="150" font-size="10" font-family="Arial">1 has many</text>
+  <line x1="630" y1="160" x2="700" y2="160" stroke="black" stroke-width="1"/>
+  <text x="660" y="150" font-size="10" font-family="Arial">1 has many</text>
+  <line x1="125" y1="220" x2="125" y2="300" stroke="black" stroke-width="1"/>
+  <text x="130" y="260" font-size="10" font-family="Arial">hosts</text>
+  <line x1="355" y1="220" x2="355" y2="300" stroke="black" stroke-width="1"/>
+  <text x="360" y="260" font-size="10" font-family="Arial">has many</text>
+  <line x1="355" y1="420" x2="500" y2="420" stroke="black" stroke-width="1"/>
+  <text x="420" y="430" font-size="10" font-family="Arial">1 has many</text>
+  <line x1="630" y1="420" x2="700" y2="420" stroke="black" stroke-width="1"/>
+  <text x="660" y="430" font-size="10" font-family="Arial">1 has many</text>
+</svg>

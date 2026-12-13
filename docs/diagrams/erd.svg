@@ -1,0 +1,117 @@
+<svg width="900" height="700" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="700" fill="white"/>
+  <text x="450" y="35" font-size="18" text-anchor="middle" font-family="Arial">Book Duel — Entity Relationship Diagram</text>
+  <!-- Users -->
+  <rect x="50" y="80" width="150" height="200" fill="none" stroke="black" stroke-width="2"/>
+  <text x="125" y="100" font-size="14" text-anchor="middle" font-family="Arial" font-weight="bold">users</text>
+  <line x1="50" y1="120" x2="200" y2="120" stroke="black" stroke-width="1"/>
+  <text x="60" y="138" font-size="11" font-family="Arial">user_id PK</text>
+  <text x="60" y="154" font-size="11" font-family="Arial">school_id UK</text>
+  <text x="60" y="170" font-size="11" font-family="Arial">full_name</text>
+  <text x="60" y="186" font-size="11" font-family="Arial">email UK</text>
+  <text x="60" y="202" font-size="11" font-family="Arial">password_hash</text>
+  <text x="60" y="218" font-size="11" font-family="Arial">role</text>
+  <text x="60" y="234" font-size="11" font-family="Arial">created_at</text>
+  <!-- QuestionSets -->
+  <rect x="270" y="80" width="160" height="160" fill="none" stroke="black" stroke-width="2"/>
+  <text x="350" y="100" font-size="14" text-anchor="middle" font-family="Arial" font-weight="bold">question_sets</text>
+  <line x1="270" y1="120" x2="430" y2="120" stroke="black" stroke-width="1"/>
+  <text x="280" y="138" font-size="11" font-family="Arial">question_set_id PK</text>
+  <text x="280" y="154" font-size="11" font-family="Arial">host_id FK</text>
+  <text x="280" y="170" font-size="11" font-family="Arial">title</text>
+  <text x="280" y="186" font-size="11" font-family="Arial">description</text>
+  <text x="280" y="186" font-size="11" font-family="Arial">subject</text>
+  <text x="280" y="202" font-size="11" font-family="Arial">grade_level</text>
+  <text x="280" y="218" font-size="11" font-family="Arial">cover_url</text>
+  <text x="280" y="234" font-size="11" font-family="Arial">created_at</text>
+  <!-- Questions -->
+  <rect x="500" y="80" width="150" height="160" fill="none" stroke="black" stroke-width="2"/>
+  <text x="575" y="100" font-size="14" text-anchor="middle" font-family="Arial" font-weight="bold">questions</text>
+  <line x1="500" y1="120" x2="650" y2="120" stroke="black" stroke-width="1"/>
+  <text x="510" y="138" font-size="11" font-family="Arial">question_id PK</text>
+  <text x="510" y="154" font-size="11" font-family="Arial">question_set_id FK</text>
+  <text x="510" y="170" font-size="11" font-family="Arial">text</text>
+  <text x="510" y="186" font-size="11" font-family="Arial">type</text>
+  <text x="510" y="186" font-size="11" font-family="Arial">time_limit_sec</text>
+  <text x="510" y="202" font-size="11" font-family="Arial">position</text>
+  <!-- Choices -->
+  <rect x="720" y="80" width="130" height="140" fill="none" stroke="black" stroke-width="2"/>
+  <text x="785" y="100" font-size="14" text-anchor="middle" font-family="Arial" font-weight="bold">choices</text>
+  <line x1="720" y1="120" x2="850" y2="120" stroke="black" stroke-width="1"/>
+  <text x="730" y="138" font-size="11" font-family="Arial">choice_id PK</text>
+  <text x="730" y="154" font-size="11" font-family="Arial">question_id FK</text>
+  <text x="730" y="170" font-size="11" font-family="Arial">text</text>
+  <text x="730" y="170" font-size="11" font-family="Arial">position</text>
+  <text x="730" y="186" font-size="11" font-family="Arial">is_correct</text>
+  <!-- Sessions -->
+  <rect x="50" y="320" width="150" height="180" fill="none" stroke="black" stroke-width="2"/>
+  <text x="125" y="340" font-size="14" text-anchor="middle" font-family="Arial" font-weight="bold">sessions</text>
+  <line x1="50" y1="360" x2="200" y2="360" stroke="black" stroke-width="1"/>
+  <text x="60" y="378" font-size="11" font-family="Arial">session_id PK</text>
+  <text x="60" y="394" font-size="11" font-family="Arial">host_id FK</text>
+  <text x="60" y="410" font-size="11" font-family="Arial">question_set_id FK</text>
+  <text x="60" y="426" font-size="11" font-family="Arial">join_code UK</text>
+  <text x="60" y="442" font-size="11" font-family="Arial">status</text>
+  <text x="60" y="458" font-size="11" font-family="Arial">end_reason</text>
+  <text x="60" y="474" font-size="11" font-family="Arial">created_at</text>
+  <text x="60" y="474" font-size="11" font-family="Arial">started_at</text>
+  <text x="60" y="490" font-size="11" font-family="Arial">ended_at</text>
+  <!-- SessionPlayers -->
+  <rect x="270" y="320" width="170" height="180" fill="none" stroke="black" stroke-width="2"/>
+  <text x="355" y="340" font-size="14" text-anchor="middle" font-family="Arial" font-weight="bold">session_players</text>
+  <line x1="270" y1="360" x2="440" y2="360" stroke="black" stroke-width="1"/>
+  <text x="280" y="378" font-size="11" font-family="Arial">session_player_id PK</text>
+  <text x="280" y="394" font-size="11" font-family="Arial">session_id FK</text>
+  <text x="280" y="410" font-size="11" font-family="Arial">user_id FK</text>
+  <text x="280" y="426" font-size="11" font-family="Arial">nickname</text>
+  <text x="280" y="442" font-size="11" font-family="Arial">hp</text>
+  <text x="280" y="458" font-size="11" font-family="Arial">score</text>
+  <text x="280" y="474" font-size="11" font-family="Arial">is_eliminated</text>
+  <text x="280" y="490" font-size="11" font-family="Arial">is_winner</text>
+  <text x="280" y="506" font-size="11" font-family="Arial">joined_at</text>
+  <!-- Rounds -->
+  <rect x="500" y="320" width="150" height="160" fill="none" stroke="black" stroke-width="2"/>
+  <text x="575" y="340" font-size="14" text-anchor="middle" font-family="Arial" font-weight="bold">rounds</text>
+  <line x1="500" y1="360" x2="650" y2="360" stroke="black" stroke-width="1"/>
+  <text x="510" y="378" font-size="11" font-family="Arial">round_id PK</text>
+  <text x="510" y="394" font-size="11" font-family="Arial">session_id FK</text>
+  <text x="510" y="410" font-size="11" font-family="Arial">question_id FK</text>
+  <text x="510" y="426" font-size="11" font-family="Arial">round_no</text>
+  <text x="510" y="442" font-size="11" font-family="Arial">status</text>
+  <text x="510" y="458" font-size="11" font-family="Arial">is_voided</text>
+  <text x="510" y="474" font-size="11" font-family="Arial">started_at</text>
+  <text x="510" y="474" font-size="11" font-family="Arial">deadline_at</text>
+  <text x="510" y="490" font-size="11" font-family="Arial">closed_at</text>
+  <!-- Answers -->
+  <rect x="720" y="320" width="150" height="180" fill="none" stroke="black" stroke-width="2"/>
+  <text x="795" y="340" font-size="14" text-anchor="middle" font-family="Arial" font-weight="bold">answers</text>
+  <line x1="720" y1="360" x2="870" y2="360" stroke="black" stroke-width="1"/>
+  <text x="730" y="378" font-size="11" font-family="Arial">answer_id PK</text>
+  <text x="730" y="394" font-size="11" font-family="Arial">round_id FK</text>
+  <text x="730" y="410" font-size="11" font-family="Arial">session_player_id FK</text>
+  <text x="730" y="426" font-size="11" font-family="Arial">choice_id FK</text>
+  <text x="730" y="442" font-size="11" font-family="Arial">is_correct</text>
+  <text x="730" y="458" font-size="11" font-family="Arial">damage_taken</text>
+  <text x="730" y="474" font-size="11" font-family="Arial">score_earned</text>
+  <text x="730" y="490" font-size="11" font-family="Arial">answered_at</text>
+  <!-- Relationships -->
+  <line x1="175" y1="160" x2="270" y2="130" stroke="black" stroke-width="1"/>
+  <text x="215" y="135" font-size="10" font-family="Arial">1:N</text>
+  <line x1="350" y1="200" x2="500" y2="130" stroke="black" stroke-width="1"/>
+  <text x="420" y="175" font-size="10" font-family="Arial">1:N</text>
+  <line x1="650" y1="200" x2="720" y2="130" stroke="black" stroke-width="1"/>
+  <text x="680" y="175" font-size="10" font-family="Arial">1:N</text>
+  <line x1="125" y1="260" x2="125" y2="320" stroke="black" stroke-width="1"/>
+  <text x="130" y="290" font-size="10" font-family="Arial">1:N</text>
+  <line x1="355" y1="240" x2="355" y2="320" stroke="black" stroke-width="1"/>
+  <text x="360" y="280" font-size="10" font-family="Arial">1:N</text>
+  <line x1="175" y1="500" x2="270" y2="420" stroke="black" stroke-width="1"/>
+  <text x="215" y="465" font-size="10" font-family="Arial">1:N</text>
+  <line x1="355" y1="500" x2="500" y2="420" stroke="black" stroke-width="1"/>
+  <text x="420" y="465" font-size="10" font-family="Arial">1:N</text>
+  <line x1="650" y1="500" x2="720" y2="420" stroke="black" stroke-width="1"/>
+  <text x="680" y="465" font-size="10" font-family="Arial">1:N</text>
+  <line x1="650" y1="400" x2="500" y2="400" stroke="black" stroke-width="1"/>
+  <text x="570" y="392" font-size="10" font-family="Arial">1:N</text>
+  <line x1="720" y1="400" x2="355" y2="400" stroke="black" stroke-width="1"/>
+</svg>
