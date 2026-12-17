@@ -109,7 +109,8 @@ Newly registered accounts are always players. Send the JWT returned by login as
 
 ## Live API
 
-Deployed on Render via blueprint (`render.yaml`). The live URL is added here after deployment:
-- Live API: (add `https://<service>.onrender.com/api/v1` after Render deployment)
+Deployed on Render. The live URL is:
+
+- Live API: https://book-duel-api-christian.onrender.com/api/v1
 
 The service uses `npm ci` to build, `npm run start:render` to start, and `/api/v1/health` as its health check. On the free plan, the first request after a pause is slow (cold start).
