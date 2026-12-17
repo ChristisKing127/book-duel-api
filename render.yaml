@@ -1,7 +1,7 @@
 # Exported from Render on 2026-12-17T01:57:47Z
 version: "1"
 projects:
-name: My project
+- name: My project
 
   environments:
   - name: Production
