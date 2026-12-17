@@ -1,29 +1,60 @@
-services:
-  - type: web
-    name: book-duel-api
-    env: node
-    buildCommand: npm ci
-    startCommand: npm run start:render
-    healthCheckPath: /api/v1/health
-    envVars:
+# Exported from Render on 2026-12-17T01:57:47Z
+version: "1"
+projects:
+name: My project
+
+  environments:
+  - name: Production
+    services:
+    - type: web
+      name: book-duel-api-christian
+      runtime: node
+      repo: https://github.com/ChristisKing127/book-duel-api
+      plan: free
+      envVars:
       - key: NODE_ENV
-        value: production
-      - key: PORT
-        value: 10000
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        sync: false
+      - key: HUB_API_KEY
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: book-duel-api
+          property: password
+      - key: DB_NAME
+        sync: false
+      - key: DB_HOST
+        fromDatabase:
+          name: book-duel-api
+          property: host
       - key: DATABASE_URL
         fromDatabase:
-          name: book-duel-db
+          name: book-duel-api
           property: connectionString
-      - key: HUB_API_KEY
-        generateValue: true
       - key: CORS_ORIGINS
-        value: https://your-frontend.onrender.com
+        sync: false
       - key: ADMIN_SCHOOL_ID
-        generateValue: true
+        sync: false
       - key: ADMIN_PASSWORD
-        generateValue: true
-databases:
-  - name: book-duel-db
-    plan: free
-    databaseName: book_duel_db
-    user: book_duel_user
+        sync: false
+      region: singapore
+      buildCommand: npm install
+      startCommand: npm run start
+      autoDeployTrigger: commit
+    databases:
+    - name: book-duel-api
+      databaseName: book_duel_api_qukv
+      user: book_duel_api_qukv_user
+      plan: free
+      region: singapore
+      ipAllowList:
+      - source: 0.0.0.0/0
+        description: everywhere
+      postgresMajorVersion: "18"
