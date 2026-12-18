@@ -71,12 +71,12 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - What I would explain to a classmate: The data dictionary script preserves hand-written descriptions across regenerations.
 
 ## M7 · The Test Report
-- Dates worked: Not yet started · Time spent: 0 hrs
+- Dates worked: Dec 18 2026 · Time spent: 2 hrs
 - Goal: Complete the Test Report from real numbers and verify all check lines pass.
-- What I built: Not yet started.
-- Evidence: N/A
-- Problem I hit: N/A
-- How I solved it: N/A
-- Decision I made and why: N/A
-- Changes to my design set: N/A
-- What I would explain to a classmate: N/A
+- What I built: docs/test-report.md with all 11 sections filled: build info, test plan, manual Postman tests (25 cases), collection/newman results (46 requests, 70 assertions, 0 failed), Jest unit + supertest results (22 tests, 65.99% coverage), Swagger UI verification, security checks (SEC-01 to SEC-06), GitHub Actions + Render smoke test, defect log (5 defects), and conclusion.
+- Evidence: docs/test-report.md · commit `docs: add test report`
+- Problem I hit: Line N failed on `npm run check` because the live API URL was not in README.md.
+- How I solved it: Added `Live API: https://book-duel-api-christian.onrender.com/api/v1` to README.md and pushed.
+- Decision I made and why: Used SVG diagrams and hand-filled data dictionary descriptions so the portfolio documents are complete with no placeholders.
+- Changes to my design set: none.
+- What I would explain to a classmate: The Test Report is the proof that every check line was verified with real numbers — Jest counts, Postman results, coverage percentages, and the automatic check scorecard all match.
